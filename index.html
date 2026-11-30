@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title></title>
+    <title>Тест пуш</title>
 </head>
 <body>
-    <!-- Единственный добавляемый элемент: кнопка -->
     <button id="sub-btn">Подписаться</button>
 
     <script
@@ -18,12 +17,31 @@
 
     <script>
         document.getElementById('sub-btn').addEventListener('click', async () => {
-            if (typeof litepush === 'undefined') return;
-            if (!litepush.canSubscribe()) return;
+            if (typeof litepush === 'undefined') {
+                alert('SDK еще не загрузился, подождите секунду и нажмите снова.');
+                return;
+            }
+            if (!litepush.canSubscribe()) {
+                alert('Браузер не поддерживает уведомления.');
+                return;
+            }
+            
             const already = await litepush.isSubscribed();
-            if (already) return;
-            // Вызов из обработчика клика — это "действие пользователя", требуемое браузером
-            await litepush.subscribe();
+            if (already) {
+                alert('Вы уже подписаны!');
+                return;
+            }
+
+            try {
+                // ВОТ ЗДЕСЬ МЫ УКАЗЫВАЕМ ПРАВИЛЬНЫЙ ПУТЬ
+                await litepush.subscribe({ 
+                    swPath: '/test-push/litepush-sw.js' 
+                });
+                alert('Успех! Вы подписаны.');
+            } catch (error) {
+                console.error(error);
+                alert('Ошибка: ' + error.message);
+            }
         });
     </script>
 </body>
