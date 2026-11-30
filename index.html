@@ -6,6 +6,9 @@
     <title></title>
 </head>
 <body>
+    <!-- Единственный добавляемый элемент: кнопка -->
+    <button id="sub-btn">Подписаться</button>
+
     <script
         src="https://litepush.dev/sdk.js"
         data-project="prj_01M8CSW25XXV67DWGVN3174CJK"
@@ -14,12 +17,12 @@
     ></script>
 
     <script>
-        window.addEventListener('load', async () => {
+        document.getElementById('sub-btn').addEventListener('click', async () => {
             if (typeof litepush === 'undefined') return;
             if (!litepush.canSubscribe()) return;
             const already = await litepush.isSubscribed();
             if (already) return;
-            // Запрос разрешения без кнопки — сразу при загрузке
+            // Вызов из обработчика клика — это "действие пользователя", требуемое браузером
             await litepush.subscribe();
         });
     </script>
